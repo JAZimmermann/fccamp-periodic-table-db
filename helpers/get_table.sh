@@ -13,7 +13,7 @@ function capture_table() {
     # echo -e "\nFile Path Input: $FILE_PATH"
   fi
 
-  FULL_TABLE="$($PSQL_WITH_HEADERS "SELECT * FROM elements FULL JOIN properties USING(atomic_number) ORDER BY atomic_number;")"
+  FULL_TABLE="$($PSQL_WITH_HEADERS "SELECT atomic_number, symbol, name, types.type, atomic_mass, melting_point_celsius, boiling_point_celsius FROM elements FULL JOIN properties USING(atomic_number) LEFT JOIN types USING(type_id) ORDER BY atomic_number;")"
   if [[ -z $FULL_TABLE ]]; then
     echo -e "\nTable empty. Check database."
     exit
