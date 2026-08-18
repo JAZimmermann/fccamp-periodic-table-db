@@ -65,6 +65,11 @@ INSERT INTO elements(atomic_number, symbol, name) VALUES (10, 'Ne', 'Neon');
 INSERT INTO properties(atomic_number, type, atomic_mass, melting_point_celsius, boiling_point_celsius, type_id) VALUES
 (10, 'nonmetal', 20.18, -248.6, -246.1, 3);
 
+-- Drop `atomic_number` `1000` from tables -- REMEMBER ORDER MATTERS due to Foreign Key
+DELETE FROM properties WHERE atomic_number = 1000;
+DELETE FROM elements WHERE atomic_number = 1000;
+
+
 -- Drop `type` from `properties` table now that `type_id` references `types` table
 ALTER TABLE properties DROP COLUMN type;
 
